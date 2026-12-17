@@ -1,4 +1,4 @@
-import { research } from "@/content";
+import { research, researchHeading } from "@/content";
 import ResearchFigure from "../ResearchFigure";
 import SectionHeader from "../SectionHeader";
 import { Reveal } from "../motion/Reveal";
@@ -11,12 +11,7 @@ export default function Research() {
       aria-labelledby="research-title"
       className="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 sm:py-24 lg:px-12"
     >
-      <SectionHeader
-        index="04"
-        label="Research"
-        title="Measuring things that move faster."
-        id="research-title"
-      />
+      <SectionHeader index="04" label="Research" title={researchHeading} id="research-title" />
 
       <div className="mt-14 grid gap-6 lg:mt-20">
         {research.map((r) => (

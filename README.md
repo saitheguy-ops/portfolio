@@ -1,8 +1,6 @@
-# Things that move fast
+# portfolio
 
-Personal site of Samarth Abhisheak (Penn SEAS, B.S.E. Computer Science, 2030). It's a scroll through speeds, from muons at 0.998c down to a 15-minute focus sprint. A small readout in the corner tracks where you are on a log-scale speed rail.
-
-Built with Next.js (App Router), TypeScript, Tailwind CSS v4, Motion and Lenis. It is exported as a fully static site, with no backend and no API keys.
+My personal site. Next.js, TypeScript and Tailwind, exported as a static site (no backend, no API keys).
 
 ```bash
 npm install
@@ -11,44 +9,44 @@ npm run lint
 npm run build   # static site in ./out
 ```
 
-## Edit the content
+## Editing
 
-All copy lives in **[`src/content.ts`](src/content.ts)**: hero, about, experience, projects, research, leadership, skills, contact and links. No component needs to change.
+All the text and links are in [`src/content.ts`](src/content.ts), so you don't need to touch the components.
 
-- Leave a project link as `""` to hide its **Code** or **Live** button. `codeNote` is shown when there is no code link.
-- Each section, job and project has a `readout`: a `label` and `caption` for the corner readout, and `v` (a speed in m/s) that places the marker on the rail.
-- `site.url` is used for link previews and the sitemap. Set it to your real domain. On Vercel, the production URL is used automatically.
+- Set a project's `code` or `live` link to `""` to hide that button. If there's no code link, `codeNote` shows instead.
+- Each section and project has a `readout` for the speed display in the corner. `label` and `caption` are the text, and `v` is a speed in m/s that sets where the marker sits on the scale.
+- `site.url` is used for link previews and the sitemap. Change it once the real domain is set up. On Vercel the production URL is picked up automatically.
 
-## Replace images and the resume
+## Images and resume
 
-Images are in `public/images/`. Drop in a file with the **same name** to replace one, or use any name and update its path in `src/content.ts`.
+Images live in `public/images/`. To replace one, add a file with the same name, or use a new name and update the path in `src/content.ts`.
 
-| File | Used for | Shape |
+| File | Where it shows up | Shape |
 | --- | --- | --- |
-| `headshot.jpg` | About | 4:5 portrait |
-| `cosmic-ray-detector.jpg` | Cosmic Ray Detector card | 16:10 |
-| `eclipse-data.png` | Inset on the detector card | ~16:10 |
-| `vex-robot.jpg` | VEX Robotics card | 16:10 |
-| `joby.webp`, `finance-assistant.webp`, `sprint.webp` | Project cards (from each repo's `docs/screenshots`) | 16:10 |
+| `headshot.jpg` | About | 4:5 |
+| `cosmic-ray-detector.jpg` | Cosmic ray detector card | 16:10 |
+| `eclipse-data.png` | Small inset on the detector card | about 16:10 |
+| `vex-robot.jpg` | VEX card | 16:10 |
+| `joby.webp`, `finance-assistant.webp`, `sprint.webp` | Project cards, from each repo's screenshots | 16:10 |
 
-The current headshot, detector, eclipse and robot images are on-theme placeholders that name the file they stand in for. Cards crop to 16:10 from the top. Keep photos around 1600 px wide and under ~250 KB (JPEG or WebP) so pages stay fast. If a file is missing, the card shows a styled placeholder instead of a broken image.
+The headshot, detector, eclipse and robot images are placeholders for now. Cards crop from the top. Photos around 1600 px wide and under 250 KB keep the page fast. If an image is missing, the card shows a plain placeholder.
 
-**Resume:** replace `public/resume.pdf` (currently a placeholder) with a version that has no phone number or address. The Contact section's Resume button links to it.
+`public/resume.pdf` is also a placeholder. Replace it with a version that has no phone number or address.
 
-## Deploy on Vercel (free tier)
+## Deploying on Vercel
 
-1. Push this repo to GitHub, then in Vercel choose **Add New → Project** and import it. The Next.js preset works as is: the build command is `npm run build` and `next.config.ts` sets `output: "export"`.
-2. **Custom domain:** in the project, go to **Settings → Domains**, add your domain (e.g. `samarth.dev`), and set the DNS records Vercel shows at your registrar (an `A` record for the apex, a `CNAME` for `www`). HTTPS is automatic.
-3. Set `site.url` in `src/content.ts` to the domain and push again.
+1. Import the repo in Vercel (Add New, then Project). The default Next.js settings work, since `next.config.ts` already sets `output: "export"`.
+2. To use a custom domain, go to Settings, then Domains, add it, and copy the DNS records Vercel shows into your registrar. HTTPS is set up automatically.
+3. Update `site.url` in `src/content.ts` and push.
 
-`vercel.json` only sets the content type for the generated Open Graph image. The `out/` folder also works on any static host.
+`vercel.json` only sets the content type for the link-preview image. The `out/` folder also works on any static host.
 
-## Notes on choices made
+## Notes
 
-- **Speed journey:** sections run from fast to slow, and every readout pairs a label with a real speed: muons ≈ 0.998c, the Sun's galactic orbit ≈ 220 km/s, an eVTOL ≈ 320 km/h, a badminton smash ≈ 90 m/s, a walk down Locust Walk ≈ 1.4 m/s. Readouts that aren't speeds (τ ≈ 10⁻¹² s, Δt ≈ 1 ms) place the rail at the speed of the thing involved: carriers in a semiconductor, or a signal in fiber.
-- **Research figures are schematic.** They are drawn from model curves (a bi-exponential decay, and a flat rotation curve vs. a Keplerian falloff), not measured data, and are labeled that way.
-- **Theme:** dark ("detector dark") is the default whatever the OS setting, and the toggle remembers your choice. The light theme reads as a bubble-chamber print: dark tracks on warm paper.
-- **Fonts:** Instrument Serif (display), Hanken Grotesk (body) and JetBrains Mono (readouts; chosen because it has Greek glyphs for μ, τ, Δ), all self-hosted with `next/font`. Only the serif is preloaded.
-- **Motion:** the hero canvas pauses when off-screen or in a hidden tab. Its sensor noise is a CSS layer moved on the compositor. Animations use only transform and opacity. With `prefers-reduced-motion`, there's no Lenis, no pinning and no movement: the hero is a still frame, reveals are fades, and counters show their final values.
-- **Pinned projects** run only on screens at least 1024 × 640 px. Smaller screens get a vertical stack.
-- **Measured locally** (Lighthouse, production build, gzip server): performance 94 on mobile and 100 on desktop; accessibility, best practices and SEO 100.
+- The sections go from fast to slow, and the corner readout shows a speed for each one (muons at 0.998c, the Sun orbiting the galaxy at 220 km/s, walking at 1.4 m/s). For readouts that aren't speeds, like τ ≈ 10⁻¹² s, the marker uses the speed of whatever's involved.
+- The research charts are drawn from model curves, not my measured data, and are labeled as schematic.
+- Dark mode is the default. The toggle remembers your choice.
+- Fonts are Instrument Serif, Hanken Grotesk and JetBrains Mono (it has the Greek letters for μ, τ and Δ), self-hosted with `next/font`.
+- If your system is set to reduce motion, smooth scrolling and the sideways project scroll turn off, the hero shows a still frame, and everything else just fades in.
+- The sideways project scroll only runs on screens at least 1024 × 640. Smaller screens get a normal list.
+- A local Lighthouse run on the production build scored 95 for mobile performance and 100 for desktop, with 100 for accessibility, best practices and SEO.

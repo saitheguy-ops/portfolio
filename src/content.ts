@@ -82,7 +82,7 @@ export const site = {
   tagline: "I build things that move fast.",
   /** Used for <title>, search results and link previews. */
   description:
-    "Samarth Abhisheak: Computer Science at Penn. Software, physics and finance, from picosecond carrier lifetimes to muons at 0.998c.",
+    "Samarth Abhisheak studies computer science at Penn. He builds software and has a background in physics research.",
   /** Change this to your real domain once it is set up. */
   url: "https://samarth-abhisheak.vercel.app",
   school: "University of Pennsylvania · B.S.E. Computer Science · 2030",
@@ -106,7 +106,7 @@ export const hero = {
   eyebrow: "Penn Engineering · CS '30",
   title: site.name,
   line: site.tagline,
-  scrollHint: "Scroll to slow down",
+  scrollHint: "Scroll",
   readout: {
     label: "μ → 0.998c",
     caption: "cosmic-ray muon, sea level",
@@ -117,11 +117,11 @@ export const hero = {
 };
 
 export const about = {
-  heading: "Fast things, measured carefully.",
+  heading: "Hi, I'm Samarth.",
   paragraphs: [
-    "I'm a Computer Science student at Penn who likes building things that move fast and measuring things that move faster.",
-    "I came to software through physics: first a pump–probe laser setup timing electrons in quantum dots, then a radio telescope weighing the Milky Way, then a Raspberry Pi in a club room counting muons during a solar eclipse. Every one of those experiments ended up being a software problem, and I found I loved that part most.",
-    "Now I write code for data pipelines, robots and markets, and I still care about the same thing: getting the numbers right when everything is moving.",
+    "I study computer science at Penn. I got into programming through physics.",
+    "In high school I timed electrons in quantum dots with a pump–probe laser setup, measured how fast the Milky Way spins with a radio telescope, and built a muon detector out of a Raspberry Pi. Each project turned into a coding problem, and that's how I ended up in CS.",
+    "These days I mostly write software, like data pipelines, robot code and some finance tools.",
   ],
   headshot: {
     src: "/images/headshot.jpg",
@@ -147,7 +147,7 @@ export const experience: Experience[] = [
       "Built a dashboard so non-technical coordinators can run the pipeline themselves.",
       "Reported directly to the CTO.",
     ],
-    note: "Proprietary: no public code.",
+    note: "The code is private.",
     readout: {
       label: "10⁶ rows < 1 s",
       caption: "legacy records, parsed + validated",
@@ -160,11 +160,8 @@ export const experience: Experience[] = [
     role: "Venture Fellow",
     dates: "Feb – Jun 2026",
     summary:
-      "Customer discovery and pitch validation for AI-enabled optical detection that gives EMTs real-time situational awareness.",
-    bullets: [
-      "Ran customer discovery to learn what EMTs need to see before and during a call.",
-      "Validated and sharpened the venture's pitch against what we heard.",
-    ],
+      "Did customer discovery and tested the pitch for a startup using AI and cameras to give EMTs a live picture of the scene.",
+    bullets: [],
     readout: {
       label: "v ≈ 30 m/s",
       caption: "an ambulance, en route",
@@ -173,6 +170,8 @@ export const experience: Experience[] = [
   },
 ];
 
+export const experienceHeading = "Where I've worked.";
+
 export const experienceStats: Stat[] = [
   { value: 1, suffix: "M+", label: "donor records per run" },
   { value: 1300, suffix: "+", label: "healthcare organizations" },
@@ -180,8 +179,8 @@ export const experienceStats: Stat[] = [
 ];
 
 export const projectsIntro = {
-  heading: "Projects, from 0.998c down to a 15-minute sprint.",
-  body: "Five things I've built, ordered by how fast the thing they measure or move goes.",
+  heading: "Stuff I've built.",
+  body: "Sorted by speed, fastest first.",
   readout: {
     label: "0.998c → 0",
     caption: "five projects, fastest first",
@@ -195,7 +194,7 @@ export const projects: Project[] = [
     title: "CMOS Cosmic Ray Detector",
     kicker: "Founder, Cosmic Ray Club",
     description:
-      "A muon detector made from a Raspberry Pi 5 and a CMOS camera, with a Python/C++ pipeline that uses dark-frame subtraction to pull particle tracks out of sensor noise. We measured cosmic-ray flux during the April 2024 total solar eclipse, shared the data with a university in Japan, and presented it to QuarkNet and Johns Hopkins.",
+      "A muon detector built from a Raspberry Pi 5 and a CMOS camera. A Python/C++ pipeline uses dark-frame subtraction to separate particle tracks from sensor noise. We measured cosmic-ray flux during the April 2024 total solar eclipse, shared the data with a university in Japan, and presented it to QuarkNet and Johns Hopkins.",
     tags: ["Python", "C++", "Raspberry Pi 5", "CMOS", "image processing"],
     scale: "0.998c · cosmic",
     image: {
@@ -207,7 +206,7 @@ export const projects: Project[] = [
       alt: "Cosmic-ray flux measured during the April 2024 solar eclipse",
     },
     links: { code: "", live: "" },
-    codeNote: "Code held locally on my Raspberry Pi. Coming soon.",
+    codeNote: "The code is on my Raspberry Pi for now. Coming soon.",
     readout: {
       label: "Φ ≈ 1 μ/cm²/min",
       caption: "muon flux at sea level",
@@ -241,9 +240,9 @@ export const projects: Project[] = [
   {
     id: "joby",
     title: "JOBY Stock Pitch Builder",
-    kicker: "Equity research, automated",
+    kicker: "Stock research",
     description:
-      "A fully sourced investment pitch on Joby Aviation, a pre-revenue air-taxi company, built from SEC EDGAR filings and market data. It values the company with a scenario DCF and a reverse DCF, and produces an analyst briefing that refreshes on request.",
+      "An investment pitch on Joby Aviation, an air-taxi company with no revenue yet. It pulls SEC filings and market data, values the company with a scenario DCF and a reverse DCF, and writes a briefing I can refresh when new data comes in.",
     tags: ["Next.js", "TypeScript", "Recharts", "SEC EDGAR"],
     scale: "≈ 320 km/h · air taxis",
     image: {
@@ -263,9 +262,9 @@ export const projects: Project[] = [
   {
     id: "finance",
     title: "AI Finance Assistant",
-    kicker: "Jarvis for stock research",
+    kicker: "Stock research chat",
     description:
-      "A chat assistant for stock research that answers with live quotes, charts and news, and can paper-trade on command. It uses tool calls for every number, so it never makes up a price.",
+      "A chat app for researching stocks. It shows live quotes, charts and news, and makes paper trades when you ask. Every number comes from a tool call, so it can't make up a price.",
     tags: ["Next.js", "TypeScript", "Claude API", "tool use"],
     scale: "Δt ≈ 1 ms · markets",
     image: {
@@ -285,9 +284,9 @@ export const projects: Project[] = [
   {
     id: "sprint",
     title: "Sprint",
-    kicker: "A focus app",
+    kicker: "A sprint coach",
     description:
-      "A mobile-first focus app built around short, timed sprints: pick one task, start the countdown, and build a streak. It's built on the idea that starting is the hard part, and a running clock makes starting easier.",
+      "A sprint coach for staying productive. You pick one task, start a short timer and keep a streak going. I built it because starting is the hard part, and a countdown makes it easier.",
     tags: ["Next.js", "Supabase", "Prisma", "mobile-first"],
     scale: "Δt = 15 min · focus",
     image: {
@@ -302,6 +301,8 @@ export const projects: Project[] = [
     },
   },
 ];
+
+export const researchHeading = "Physics research.";
 
 export const research: Research[] = [
   {
@@ -329,9 +330,9 @@ export const research: Research[] = [
     org: "Johns Hopkins",
     role: "Advanced Physics Research Student",
     dates: "Jul 2024 – Sep 2025",
-    title: "Weighing the Milky Way with a radio telescope",
+    title: "Mapping the Milky Way's rotation with a radio telescope",
     description:
-      "I mapped the Milky Way's rotation curve with a Small Radio Telescope, using Doppler shifts of the 21-cm hydrogen line. The curve stays flat far from the center, where visible matter alone says it should fall: evidence for dark matter.",
+      "I mapped the Milky Way's rotation curve with a Small Radio Telescope, using Doppler shifts of the 21-cm hydrogen line. The curve stays flat far from the center, even though visible matter alone says it should drop off. That's evidence for dark matter.",
     details: ["Doppler shifts of the 21-cm H I line", "Rotation curve vs. a Keplerian falloff"],
     figure: "rotation",
     readout: {
@@ -385,8 +386,8 @@ export const skills = {
 };
 
 export const contact = {
-  heading: "Send me something fast.",
-  body: "I'm always happy to talk about software, physics, robots or markets. Email is the quickest way to reach me.",
+  heading: "Say hi.",
+  body: "Happy to talk about software, physics, robots or markets. Email is the best way to reach me.",
   readout: {
     label: "v ≈ 0.67c",
     caption: "your email, over fiber",
@@ -395,5 +396,5 @@ export const contact = {
 };
 
 export const footer = {
-  note: "Built with Next.js. No trackers, no cookies.",
+  note: "Built with Next.js.",
 };

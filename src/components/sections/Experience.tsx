@@ -1,4 +1,4 @@
-import { experience, experienceStats } from "@/content";
+import { experience, experienceHeading, experienceStats } from "@/content";
 import Counter from "../motion/Counter";
 import { Reveal } from "../motion/Reveal";
 import SectionHeader from "../SectionHeader";
@@ -11,7 +11,12 @@ export default function Experience() {
       aria-labelledby="experience-title"
       className="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 sm:py-24 lg:px-12"
     >
-      <SectionHeader index="02" label="Experience" title="Work that ships." id="experience-title" />
+      <SectionHeader
+        index="02"
+        label="Experience"
+        title={experienceHeading}
+        id="experience-title"
+      />
 
       <ol className="mt-14 border-t border-line lg:mt-20">
         {experience.map((job, i) => (
@@ -36,20 +41,22 @@ export default function Experience() {
                 </p>
               </Reveal>
 
-              <ul className="mt-8 grid max-w-3xl gap-4">
-                {job.bullets.map((b, j) => (
-                  <Reveal
-                    as="li"
-                    key={j}
-                    delay={0.1 + j * 0.06}
-                    y={16}
-                    className="flex gap-4 leading-relaxed text-ink-soft"
-                  >
-                    <span aria-hidden="true" className="mt-[0.7em] h-px w-5 shrink-0 bg-accent" />
-                    <span>{b}</span>
-                  </Reveal>
-                ))}
-              </ul>
+              {job.bullets.length > 0 ? (
+                <ul className="mt-8 grid max-w-3xl gap-4">
+                  {job.bullets.map((b, j) => (
+                    <Reveal
+                      as="li"
+                      key={j}
+                      delay={0.1 + j * 0.06}
+                      y={16}
+                      className="flex gap-4 leading-relaxed text-ink-soft"
+                    >
+                      <span aria-hidden="true" className="mt-[0.7em] h-px w-5 shrink-0 bg-accent" />
+                      <span>{b}</span>
+                    </Reveal>
+                  ))}
+                </ul>
+              ) : null}
 
               {i === 0 ? (
                 <dl className="mt-12 grid grid-cols-1 border-y border-line sm:grid-cols-3">
