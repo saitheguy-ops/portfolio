@@ -72,7 +72,7 @@ export type Research = {
   details: string[];
   advisors?: string;
   /** Which small figure to draw next to the entry. */
-  figure: "decay" | "rotation";
+  figure: "decay" | "rotation" | "muon";
   readout: Readout;
 };
 
@@ -323,6 +323,27 @@ export const research: Research[] = [
       label: "τ ≈ 10⁻¹² s",
       caption: "carrier lifetime, CsPbI₃ QDs",
       v: 1.0e5,
+    },
+  },
+  {
+    id: "quarknet",
+    org: "QuarkNet",
+    role: "Student Researcher",
+    dates: "Feb – Jun 2024",
+    title: "Timing cosmic-ray muons with a QuarkNet detector",
+    description:
+      "A few classmates and I put together a QuarkNet cosmic-ray detector, four scintillator paddles read out by photomultiplier tubes, and calibrated each one before running our own experiments. From six days of data, we measured the muon lifetime at 2.08 ± 0.06 μs, about 5% under the accepted 2.20 μs.",
+    details: [
+      "Voltage plateau calibration for each PMT",
+      "Muon lifetime from an exponential fit to decay times",
+      "Flux logged through the April 2024 solar eclipse",
+      "Muon speed from time of flight between stacked paddles",
+    ],
+    figure: "muon",
+    readout: {
+      label: "τ = 2.08 μs",
+      caption: "muon lifetime we measured",
+      v: 2.16e8,
     },
   },
   {

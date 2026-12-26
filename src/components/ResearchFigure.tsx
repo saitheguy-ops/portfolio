@@ -66,8 +66,87 @@ function Axes({ x, y, ticks }: { x: string; y: string; ticks: { at: number; labe
   );
 }
 
-/** Schematic figures, drawn with model curves (not measured data). */
-export default function ResearchFigure({ kind }: { kind: "decay" | "rotation" }) {
+/**
+ * Small figures for the research entries. "decay" and "rotation" are
+ * schematics drawn with model curves; "muon" is the real fit from our
+ * QuarkNet lifetime run (Feb 2024).
+ */
+export default function ResearchFigure({ kind }: { kind: "decay" | "rotation" | "muon" }) {
+  if (kind === "muon") {
+    // Our fit: N(t) = 21.3 + 660.1 · exp(-t / 2.081), t in μs.
+    const xmax = 10;
+    const ymax = 720;
+    const tau = 2.081;
+    const fit = (t: number) => 21.3052 + 660.082 * Math.exp(-t / tau);
+    const tauX = PAD.l + (tau / xmax) * iw;
+    const tauY = PAD.t + ih - (fit(tau) / ymax) * ih;
+    const bgY = PAD.t + ih - (21.3052 / ymax) * ih;
+    return (
+      <figure>
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="w-full"
+          role="img"
+          aria-label="Our muon lifetime fit: the number of decays falls off exponentially over about 10 microseconds, with a fitted lifetime of 2.08 microseconds."
+        >
+          <Axes
+            x="decay time (μs)"
+            y="decays"
+            ticks={[0, 2, 4, 6, 8].map((v) => ({ at: v / xmax, label: String(v) }))}
+          />
+          <line
+            x1={PAD.l}
+            x2={PAD.l + iw}
+            y1={bgY}
+            y2={bgY}
+            stroke="var(--muted)"
+            strokeDasharray="3 5"
+          />
+          <m.line
+            x1={tauX}
+            x2={tauX}
+            y1={tauY}
+            y2={PAD.t + ih}
+            stroke="var(--signal)"
+            strokeDasharray="2 4"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 1.2 }}
+          />
+          <m.path
+            d={path(fit, 0, xmax, xmax, ymax)}
+            stroke="var(--accent)"
+            strokeWidth="1.8"
+            fill="none"
+            {...draw(0)}
+          />
+          <m.circle
+            cx={tauX}
+            cy={tauY}
+            r="4"
+            fill="var(--signal)"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 1.2 }}
+          />
+          <g fontFamily="var(--font-mono)" fontSize="10">
+            <text x={tauX + 8} y={tauY - 8} fill="var(--signal)">
+              τ = 2.08 ± 0.06 μs
+            </text>
+            <text x={PAD.l + iw - 4} y={bgY - 6} textAnchor="end" fill="var(--muted)">
+              background
+            </text>
+          </g>
+        </svg>
+        <figcaption className="mt-2 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted">
+          Our fit · Feb 2024 data
+        </figcaption>
+      </figure>
+    );
+  }
+
   if (kind === "decay") {
     // Bi-exponential relaxation after the pump: fast + slow component.
     const xmax = 100;
