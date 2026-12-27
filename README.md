@@ -33,7 +33,7 @@ Images live in `public/images/`. To replace one, add a file with the same name, 
 
 The headshot, Raspberry Pi detector and robot images are placeholders for now. Cards crop from the top. Photos around 1600 px wide and under 250 KB keep the page fast. If an image is missing, the card shows a plain placeholder.
 
-`public/resume.pdf` is also a placeholder. Replace it with a version that has no phone number or address.
+`public/resume.pdf` is a placeholder copy of the real resume with the phone number taken out and the Penn email in the header. When you replace it, use a version that has no phone number or address.
 
 ## Deploying on Vercel
 
