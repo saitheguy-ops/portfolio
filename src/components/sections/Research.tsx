@@ -63,7 +63,11 @@ export default function Research() {
               <Reveal delay={0.1} className="lg:col-span-9 lg:col-start-4">
                 <ul
                   className={`grid gap-3 ${
-                    r.gallery.length > 2 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-1 sm:grid-cols-2"
+                    r.gallery.length > 3
+                      ? "grid-cols-2 sm:grid-cols-4"
+                      : r.gallery.length === 3
+                        ? "grid-cols-1 sm:grid-cols-3"
+                        : "grid-cols-1 sm:grid-cols-2"
                   }`}
                 >
                   {r.gallery.map((g) => (

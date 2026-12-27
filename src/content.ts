@@ -312,16 +312,35 @@ export const research: Research[] = [
     dates: "Feb – Sep 2023",
     title: "Picosecond carriers in CsPbI₃ quantum dots",
     description:
-      "Transient absorption spectroscopy of CsPbI₃ quantum dots: a pump pulse excites the dots, a delayed probe pulse watches them relax, and the decay gives carrier lifetimes on the scale of picoseconds.",
+      "We used transient absorption spectroscopy on CsPbI₃ perovskite quantum dots. A pump pulse excites the dots, a delayed white-light probe measures how their absorption changes, and repeating that at different delays shows how fast they relax. We found lifetimes of 1.0, 13.6 and 69 ps with a 470 nm pump, and 53 ps with a 640 nm pump.",
     details: [
-      "Pump–probe measurements of carrier dynamics",
-      "Chirp correction and multi-exponential fits",
+      "Pump–probe setup with a motorized delay line",
+      "Chirp correction and background subtraction in Surface Xplorer",
+      "Plots in Python with pandas, NumPy and Matplotlib",
     ],
     advisors: "Advised by Profs. Rachel Gelfand and Juzar Thingna",
     figure: "decay",
+    gallery: [
+      {
+        src: "/images/umbc/spectra-470nm.webp",
+        alt: "Change in absorption vs. wavelength for the three lifetimes found with a 470 nm pump",
+        caption: "470 nm pump",
+      },
+      {
+        src: "/images/umbc/spectra-640nm.webp",
+        alt: "Change in absorption vs. wavelength for the 53 ps lifetime found with a 640 nm pump",
+        caption: "640 nm pump",
+      },
+      {
+        src: "/images/umbc/ta-map.webp",
+        alt: "Transient absorption map after chirp correction, wavelength against pump-probe delay",
+        caption: "Chirp-corrected TA map",
+      },
+    ],
+    galleryAspect: [4, 3],
     readout: {
-      label: "τ ≈ 10⁻¹² s",
-      caption: "carrier lifetime, CsPbI₃ QDs",
+      label: "τ ≈ 1–69 ps",
+      caption: "carrier lifetimes we measured",
       v: 1.0e5,
     },
   },

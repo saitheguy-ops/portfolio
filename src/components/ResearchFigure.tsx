@@ -67,9 +67,9 @@ function Axes({ x, y, ticks }: { x: string; y: string; ticks: { at: number; labe
 }
 
 /**
- * Small figures for the research entries. "decay" and "rotation" are
- * schematics drawn with model curves; "muon" is the real fit from our
- * QuarkNet lifetime run (Feb 2024).
+ * Small figures for the research entries. "decay" plots our measured
+ * quantum-dot lifetimes, "muon" is the real fit from our QuarkNet lifetime
+ * run (Feb 2024), and "rotation" is a schematic drawn with model curves.
  */
 export default function ResearchFigure({ kind }: { kind: "decay" | "rotation" | "muon" }) {
   if (kind === "muon") {
@@ -148,73 +148,93 @@ export default function ResearchFigure({ kind }: { kind: "decay" | "rotation" | 
   }
 
   if (kind === "decay") {
-    // Bi-exponential relaxation after the pump: fast + slow component.
-    const xmax = 100;
-    const fast = (t: number) => 0.62 * Math.exp(-t / 4);
-    const slow = (t: number) => 0.38 * Math.exp(-t / 38);
+    // Our measured lifetimes (poster, 2023) on a log time axis, 0.1–1000 ps.
+    const toX = (ps: number) => PAD.l + ((Math.log10(ps) + 1) / 4) * iw;
+    const rows = [
+      { label: "470 nm", y: PAD.t + ih * 0.38 },
+      { label: "640 nm", y: PAD.t + ih * 0.76 },
+    ];
+    const points = [
+      { row: 0, tau: 1.019, err: 0.28, text: "1.0 ps" },
+      { row: 0, tau: 13.58, err: 4.0, text: "13.6 ps" },
+      { row: 0, tau: 69.21, err: 18, text: "69 ps" },
+      { row: 1, tau: 53.25, err: 9.7, text: "53 ps" },
+    ];
     return (
       <figure>
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="w-full"
           role="img"
-          aria-label="Schematic of a pump–probe decay: the signal drops quickly, then slowly, over about 100 picoseconds."
+          aria-label="Our measured carrier lifetimes: 1.0, 13.6 and 69 picoseconds with a 470 nm pump, and 53 picoseconds with a 640 nm pump."
         >
           <Axes
-            x="pump–probe delay (ps)"
-            y="ΔA"
-            ticks={[0, 25, 50, 75].map((v) => ({ at: v / xmax, label: String(v) }))}
+            x="lifetime (ps, log scale)"
+            y="pump"
+            ticks={[0.1, 1, 10, 100].map((v) => ({
+              at: (Math.log10(v) + 1) / 4,
+              label: String(v),
+            }))}
           />
-          <line
-            x1={PAD.l}
-            x2={PAD.l}
-            y1={PAD.t}
-            y2={PAD.t + ih}
-            stroke="var(--signal)"
-            strokeDasharray="2 4"
-          />
-          <m.path
-            d={path(fast, 0, xmax, xmax, 1.05)}
-            stroke="var(--muted)"
-            strokeDasharray="3 5"
-            fill="none"
-            {...draw(0.3)}
-          />
-          <m.path
-            d={path(slow, 0, xmax, xmax, 1.05)}
-            stroke="var(--muted)"
-            strokeDasharray="3 5"
-            fill="none"
-            {...draw(0.45)}
-          />
-          <m.path
-            d={path((t) => fast(t) + slow(t), 0, xmax, xmax, 1.05)}
-            stroke="var(--accent)"
-            strokeWidth="1.8"
-            fill="none"
-            {...draw(0)}
-          />
-          <text
-            x={PAD.l + 8}
-            y={PAD.t + 10}
-            fontFamily="var(--font-mono)"
-            fontSize="10"
-            fill="var(--signal)"
-          >
-            pump
-          </text>
-          <text
-            x={PAD.l + iw * 0.34}
-            y={PAD.t + ih * 0.62}
-            fontFamily="var(--font-mono)"
-            fontSize="10"
-            fill="var(--muted)"
-          >
-            τ₁ fast · τ₂ slow
-          </text>
+          {rows.map((r) => (
+            <g key={r.label}>
+              <line
+                x1={PAD.l}
+                x2={PAD.l + iw}
+                y1={r.y}
+                y2={r.y}
+                stroke="var(--line)"
+                strokeDasharray="2 6"
+              />
+              <text
+                x={PAD.l + 6}
+                y={r.y - 10}
+                fontFamily="var(--font-mono)"
+                fontSize="10"
+                fill="var(--muted)"
+              >
+                {r.label}
+              </text>
+            </g>
+          ))}
+          {points.map((pt, i) => {
+            const y = rows[pt.row].y;
+            const x = toX(pt.tau);
+            return (
+              <g key={pt.text}>
+                <m.path
+                  d={`M${toX(pt.tau - pt.err).toFixed(1)} ${y} L${toX(pt.tau + pt.err).toFixed(1)} ${y}`}
+                  stroke="var(--accent)"
+                  strokeWidth="1.8"
+                  fill="none"
+                  {...draw(0.15 * i)}
+                />
+                <m.circle
+                  cx={x}
+                  cy={y}
+                  r="4"
+                  fill={pt.row === 0 ? "var(--accent)" : "var(--signal)"}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.6 + 0.15 * i }}
+                />
+                <text
+                  x={x}
+                  y={y + 18}
+                  textAnchor="middle"
+                  fontFamily="var(--font-mono)"
+                  fontSize="10"
+                  fill={pt.row === 0 ? "var(--accent)" : "var(--signal)"}
+                >
+                  {pt.text}
+                </text>
+              </g>
+            );
+          })}
         </svg>
         <figcaption className="mt-2 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted">
-          Schematic · multi-exponential fit
+          Our lifetimes · 2023 data
         </figcaption>
       </figure>
     );
