@@ -61,15 +61,19 @@ export default function Research() {
 
             {r.gallery?.length ? (
               <Reveal delay={0.1} className="lg:col-span-9 lg:col-start-4">
-                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <ul
+                  className={`grid gap-3 ${
+                    r.gallery.length > 2 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-1 sm:grid-cols-2"
+                  }`}
+                >
                   {r.gallery.map((g) => (
                     <li key={g.src}>
                       <figure>
                         <SafeImage
                           src={g.src}
                           alt={g.alt}
-                          width={3}
-                          height={4}
+                          width={r.galleryAspect?.[0] ?? 3}
+                          height={r.galleryAspect?.[1] ?? 4}
                           className="border border-line"
                         />
                         <figcaption className="mt-2 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted">

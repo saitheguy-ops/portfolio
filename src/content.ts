@@ -75,6 +75,8 @@ export type Research = {
   figure: "decay" | "rotation" | "muon";
   /** Optional photos shown in a row under the entry. */
   gallery?: { src: string; alt: string; caption: string }[];
+  /** Shape of the gallery photos as [width, height]. Defaults to [3, 4]. */
+  galleryAspect?: [number, number];
   readout: Readout;
 };
 
@@ -330,7 +332,7 @@ export const research: Research[] = [
     dates: "Feb – Jun 2024",
     title: "Timing cosmic-ray muons with a QuarkNet detector",
     description:
-      "A few classmates and I put together a QuarkNet cosmic-ray detector, four scintillator paddles read out by photomultiplier tubes, and calibrated each one before running our own experiments. From six days of data, we measured the muon lifetime at 2.08 ± 0.06 μs, about 5% under the accepted 2.20 μs. We also ran it through the April 2024 total solar eclipse, shared the flux data with a university in Japan, and presented the work to QuarkNet and Johns Hopkins.",
+      "A few classmates and I put together a QuarkNet cosmic-ray detector, four scintillator paddles read out by photomultiplier tubes, and calibrated each one before running our own experiments. From six days of data, we measured the muon lifetime at 2.08 ± 0.06 μs, about 5% under the accepted 2.20 μs. We also ran it through the April 2024 total solar eclipse, when the sky went from afternoon to dusk in a few minutes, shared the flux data with a university in Japan, and presented the work to QuarkNet and Johns Hopkins.",
     details: [
       "Voltage plateau calibration for each PMT",
       "Muon lifetime from an exponential fit to decay times",
@@ -345,14 +347,14 @@ export const research: Research[] = [
         caption: "Paddles and PMTs",
       },
       {
-        src: "/images/quarknet/daq-board.webp",
-        alt: "The QuarkNet data acquisition board with its four channel inputs",
-        caption: "DAQ board",
-      },
-      {
         src: "/images/quarknet/time-of-flight.webp",
         alt: "Detector paddles stacked on a metal cart for the time-of-flight run",
         caption: "Time-of-flight stack",
+      },
+      {
+        src: "/images/quarknet/eclipse-sky.webp",
+        alt: "Me watching the sky go dark over a field during the eclipse",
+        caption: "Dusk in the afternoon",
       },
       {
         src: "/images/quarknet/eclipse-totality.webp",
@@ -376,6 +378,19 @@ export const research: Research[] = [
       "I mapped the Milky Way's rotation curve with a Small Radio Telescope, using Doppler shifts of the 21-cm hydrogen line. The curve stays flat far from the center, even though visible matter alone says it should drop off. That's evidence for dark matter.",
     details: ["Doppler shifts of the 21-cm H I line", "Rotation curve vs. a Keplerian falloff"],
     figure: "rotation",
+    gallery: [
+      {
+        src: "/images/jhu/spectrum-l30.webp",
+        alt: "21-cm hydrogen spectrum toward galactic longitude 30 degrees, with emission out to about +100 km/s",
+        caption: "H I spectrum, l = 30°",
+      },
+      {
+        src: "/images/jhu/spectrum-l110.webp",
+        alt: "21-cm hydrogen spectrum toward galactic longitude 110 degrees, with peaks at negative velocities",
+        caption: "H I spectrum, l = 110°",
+      },
+    ],
+    galleryAspect: [4, 3],
     readout: {
       label: "v ≈ 220 km/s",
       caption: "the Sun's orbit around the galaxy",

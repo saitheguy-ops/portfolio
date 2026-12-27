@@ -28,6 +28,7 @@ Images live in `public/images/`. To replace one, add a file with the same name, 
 | `vex-robot.jpg` | VEX card | 16:10 |
 | `joby.webp`, `finance-assistant.webp`, `sprint.webp` | Project cards, from each repo's screenshots | 16:10 |
 | `quarknet/*.webp` | Photo row under the QuarkNet research entry | 3:4 |
+| `jhu/*.webp` | Spectra under the Johns Hopkins research entry | 4:3 |
 
 The headshot, Raspberry Pi detector and robot images are placeholders for now. Cards crop from the top. Photos around 1600 px wide and under 250 KB keep the page fast. If an image is missing, the card shows a plain placeholder.
 
