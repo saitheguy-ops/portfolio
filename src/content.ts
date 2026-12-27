@@ -73,6 +73,8 @@ export type Research = {
   advisors?: string;
   /** Which small figure to draw next to the entry. */
   figure: "decay" | "rotation" | "muon";
+  /** Optional photos shown in a row under the entry. */
+  gallery?: { src: string; alt: string; caption: string }[];
   readout: Readout;
 };
 
@@ -194,16 +196,12 @@ export const projects: Project[] = [
     title: "CMOS Cosmic Ray Detector",
     kicker: "Founder, Cosmic Ray Club",
     description:
-      "A muon detector built from a Raspberry Pi 5 and a CMOS camera. A Python/C++ pipeline uses dark-frame subtraction to separate particle tracks from sensor noise. We measured cosmic-ray flux during the April 2024 total solar eclipse, shared the data with a university in Japan, and presented it to QuarkNet and Johns Hopkins.",
+      "A muon detector built from a Raspberry Pi 5 and a CMOS camera. A Python/C++ pipeline uses dark-frame subtraction to separate particle tracks from sensor noise.",
     tags: ["Python", "C++", "Raspberry Pi 5", "CMOS", "image processing"],
     scale: "0.998c · cosmic",
     image: {
       src: "/images/cosmic-ray-detector.jpg",
       alt: "The Raspberry Pi 5 and CMOS camera cosmic-ray detector",
-    },
-    inset: {
-      src: "/images/eclipse-data.png",
-      alt: "Cosmic-ray flux measured during the April 2024 solar eclipse",
     },
     links: { code: "", live: "" },
     codeNote: "The code is on my Raspberry Pi for now. Coming soon.",
@@ -332,14 +330,36 @@ export const research: Research[] = [
     dates: "Feb – Jun 2024",
     title: "Timing cosmic-ray muons with a QuarkNet detector",
     description:
-      "A few classmates and I put together a QuarkNet cosmic-ray detector, four scintillator paddles read out by photomultiplier tubes, and calibrated each one before running our own experiments. From six days of data, we measured the muon lifetime at 2.08 ± 0.06 μs, about 5% under the accepted 2.20 μs.",
+      "A few classmates and I put together a QuarkNet cosmic-ray detector, four scintillator paddles read out by photomultiplier tubes, and calibrated each one before running our own experiments. From six days of data, we measured the muon lifetime at 2.08 ± 0.06 μs, about 5% under the accepted 2.20 μs. We also ran it through the April 2024 total solar eclipse, shared the flux data with a university in Japan, and presented the work to QuarkNet and Johns Hopkins.",
     details: [
       "Voltage plateau calibration for each PMT",
       "Muon lifetime from an exponential fit to decay times",
-      "Flux logged through the April 2024 solar eclipse",
+      "Flux through the April 2024 eclipse, shared with a university in Japan",
       "Muon speed from time of flight between stacked paddles",
     ],
     figure: "muon",
+    gallery: [
+      {
+        src: "/images/quarknet/detector.webp",
+        alt: "Scintillator paddles and photomultiplier tubes wired to the readout board",
+        caption: "Paddles and PMTs",
+      },
+      {
+        src: "/images/quarknet/daq-board.webp",
+        alt: "The QuarkNet data acquisition board with its four channel inputs",
+        caption: "DAQ board",
+      },
+      {
+        src: "/images/quarknet/time-of-flight.webp",
+        alt: "Detector paddles stacked on a metal cart for the time-of-flight run",
+        caption: "Time-of-flight stack",
+      },
+      {
+        src: "/images/quarknet/eclipse-totality.webp",
+        alt: "The Sun's corona during totality on April 8, 2024",
+        caption: "Totality, Apr 8 2024",
+      },
+    ],
     readout: {
       label: "τ = 2.08 μs",
       caption: "muon lifetime we measured",

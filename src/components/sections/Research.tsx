@@ -1,5 +1,6 @@
 import { research, researchHeading } from "@/content";
 import ResearchFigure from "../ResearchFigure";
+import SafeImage from "../SafeImage";
 import SectionHeader from "../SectionHeader";
 import { Reveal } from "../motion/Reveal";
 
@@ -57,6 +58,29 @@ export default function Research() {
             >
               <ResearchFigure kind={r.figure} />
             </Reveal>
+
+            {r.gallery?.length ? (
+              <Reveal delay={0.1} className="lg:col-span-9 lg:col-start-4">
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {r.gallery.map((g) => (
+                    <li key={g.src}>
+                      <figure>
+                        <SafeImage
+                          src={g.src}
+                          alt={g.alt}
+                          width={3}
+                          height={4}
+                          className="border border-line"
+                        />
+                        <figcaption className="mt-2 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted">
+                          {g.caption}
+                        </figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ) : null}
           </article>
         ))}
       </div>
