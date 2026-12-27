@@ -2,6 +2,8 @@
 
 import { m } from "motion/react";
 
+import { ta470 } from "@/lib/umbc-spectra";
+
 const W = 420;
 const H = 260;
 const PAD = { l: 44, r: 16, t: 18, b: 36 };
@@ -67,8 +69,8 @@ function Axes({ x, y, ticks }: { x: string; y: string; ticks: { at: number; labe
 }
 
 /**
- * Small figures for the research entries. "decay" plots our measured
- * quantum-dot lifetimes, "muon" is the real fit from our QuarkNet lifetime
+ * Small figures for the research entries. "decay" redraws our quantum-dot
+ * spectra (traced from our poster), "muon" is the real fit from our QuarkNet lifetime
  * run (Feb 2024), and "rotation" is a schematic drawn with model curves.
  */
 export default function ResearchFigure({ kind }: { kind: "decay" | "rotation" | "muon" }) {
@@ -148,93 +150,66 @@ export default function ResearchFigure({ kind }: { kind: "decay" | "rotation" | 
   }
 
   if (kind === "decay") {
-    // Our measured lifetimes (poster, 2023) on a log time axis, 0.1–1000 ps.
-    const toX = (ps: number) => PAD.l + ((Math.log10(ps) + 1) / 4) * iw;
-    const rows = [
-      { label: "470 nm", y: PAD.t + ih * 0.38 },
-      { label: "640 nm", y: PAD.t + ih * 0.76 },
-    ];
-    const points = [
-      { row: 0, tau: 1.019, err: 0.28, text: "1.0 ps" },
-      { row: 0, tau: 13.58, err: 4.0, text: "13.6 ps" },
-      { row: 0, tau: 69.21, err: 18, text: "69 ps" },
-      { row: 1, tau: 53.25, err: 9.7, text: "53 ps" },
-    ];
+    // Our decay-associated spectra, 470 nm pump. x: 450–810 nm, y: ΔA.
+    const x0 = 450;
+    const x1 = 810;
+    const yMin = -0.046;
+    const yMax = 0.054;
+    const px = (wl: number) => PAD.l + ((wl - x0) / (x1 - x0)) * iw;
+    const py = (a: number) => PAD.t + ((yMax - a) / (yMax - yMin)) * ih;
+    const line = (pts: [number, number][]) =>
+      pts.map(([wl, a], i) => `${i === 0 ? "M" : "L"}${px(wl).toFixed(1)} ${py(a).toFixed(1)}`).join(" ");
+    const colors = ["var(--accent)", "var(--signal)", "var(--ink-soft)"];
     return (
       <figure>
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="w-full"
           role="img"
-          aria-label="Our measured carrier lifetimes: 1.0, 13.6 and 69 picoseconds with a 470 nm pump, and 53 picoseconds with a 640 nm pump."
+          aria-label="Our transient absorption spectra with a 470 nm pump: one curve for each lifetime (1.0, 13.6 and 69 picoseconds). Dips below zero are ground-state bleach; peaks above zero are excited-state absorption."
         >
           <Axes
-            x="lifetime (ps, log scale)"
-            y="pump"
-            ticks={[0.1, 1, 10, 100].map((v) => ({
-              at: (Math.log10(v) + 1) / 4,
-              label: String(v),
-            }))}
+            x="wavelength (nm)"
+            y="ΔA"
+            ticks={[500, 600, 700, 800].map((v) => ({ at: (v - x0) / (x1 - x0), label: String(v) }))}
           />
-          {rows.map((r) => (
-            <g key={r.label}>
-              <line
-                x1={PAD.l}
-                x2={PAD.l + iw}
-                y1={r.y}
-                y2={r.y}
-                stroke="var(--line)"
-                strokeDasharray="2 6"
-              />
-              <text
-                x={PAD.l + 6}
-                y={r.y - 10}
-                fontFamily="var(--font-mono)"
-                fontSize="10"
-                fill="var(--muted)"
-              >
-                {r.label}
-              </text>
-            </g>
+          <line
+            x1={PAD.l}
+            x2={PAD.l + iw}
+            y1={py(0)}
+            y2={py(0)}
+            stroke="var(--line-strong)"
+            strokeDasharray="2 4"
+          />
+          {ta470.map((s, i) => (
+            <m.path
+              key={s.tau}
+              d={line(s.points)}
+              stroke={colors[i]}
+              strokeWidth="1.6"
+              fill="none"
+              {...draw(0.2 * i)}
+            />
           ))}
-          {points.map((pt, i) => {
-            const y = rows[pt.row].y;
-            const x = toX(pt.tau);
-            return (
-              <g key={pt.text}>
-                <m.path
-                  d={`M${toX(pt.tau - pt.err).toFixed(1)} ${y} L${toX(pt.tau + pt.err).toFixed(1)} ${y}`}
-                  stroke="var(--accent)"
-                  strokeWidth="1.8"
-                  fill="none"
-                  {...draw(0.15 * i)}
-                />
-                <m.circle
-                  cx={x}
-                  cy={y}
-                  r="4"
-                  fill={pt.row === 0 ? "var(--accent)" : "var(--signal)"}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.6 + 0.15 * i }}
-                />
-                <text
-                  x={x}
-                  y={y + 18}
-                  textAnchor="middle"
-                  fontFamily="var(--font-mono)"
-                  fontSize="10"
-                  fill={pt.row === 0 ? "var(--accent)" : "var(--signal)"}
-                >
-                  {pt.text}
+          <g fontFamily="var(--font-mono)" fontSize="10">
+            {ta470.map((s, i) => (
+              <g key={s.tau} transform={`translate(${PAD.l + iw - 70} ${PAD.t + 10 + i * 14})`}>
+                <line x1="0" x2="12" y1="-3" y2="-3" stroke={colors[i]} strokeWidth="1.6" />
+                <text x="18" y="0" fill={colors[i]}>
+                  {s.tau}
                 </text>
               </g>
-            );
-          })}
+            ))}
+            <text x={px(540)} y={py(-0.043)} textAnchor="middle" fill="var(--muted)">
+              bleach
+            </text>
+            <text x={px(668)} y={py(0.051)} textAnchor="end" fill="var(--muted)">
+              excited-state absorption
+            </text>
+          </g>
         </svg>
         <figcaption className="mt-2 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted">
-          Our lifetimes · 2023 data
+          Our spectra · 470 nm pump
         </figcaption>
       </figure>
     );

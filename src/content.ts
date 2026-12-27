@@ -90,7 +90,7 @@ export const site = {
   /** Change this to your real domain once it is set up. */
   url: "https://samarth-abhisheak.vercel.app",
   school: "University of Pennsylvania · B.S.E. Computer Science · 2030",
-  email: "samarthabhi2210@gmail.com",
+  email: "sabhish@engineering.upenn.edu",
   links: {
     github: "https://github.com/saitheguy-ops",
     linkedin: "https://linkedin.com/in/samarth-abhisheak-b896a2321",
@@ -322,11 +322,6 @@ export const research: Research[] = [
     figure: "decay",
     gallery: [
       {
-        src: "/images/umbc/spectra-470nm.webp",
-        alt: "Change in absorption vs. wavelength for the three lifetimes found with a 470 nm pump",
-        caption: "470 nm pump",
-      },
-      {
         src: "/images/umbc/spectra-640nm.webp",
         alt: "Change in absorption vs. wavelength for the 53 ps lifetime found with a 640 nm pump",
         caption: "640 nm pump",
@@ -339,8 +334,8 @@ export const research: Research[] = [
     ],
     galleryAspect: [4, 3],
     readout: {
-      label: "τ ≈ 1–69 ps",
-      caption: "carrier lifetimes we measured",
+      label: "τ = 1.0 ps",
+      caption: "fastest lifetime we measured",
       v: 1.0e5,
     },
   },
